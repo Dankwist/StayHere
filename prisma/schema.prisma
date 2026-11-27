@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+enum Status {
+  pending
+  paid
+  cancelled
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(user)
+  bookings     Booking[]
+}
+
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  rooms Room[]
+}
+
+model Room {
+  id         Int        @id @default(autoincrement())
+  number     String     @unique
+  capacity   Int
+  nightlyKzt Int
+  categoryId Int
+  category   Category   @relation(fields: [categoryId], references: [id])
+  bookings   Booking[]
+  photo      RoomPhoto?
+}
+
+model Booking {
+  id                String    @id @default(uuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id])
+  roomId            Int
+  room              Room      @relation(fields: [roomId], references: [id])
+  checkIn           DateTime  @db.Date
+  checkOut          DateTime  @db.Date
+  guests            Int
+  totalKzt          Int
+  status            Status    @default(pending)
+  createdAt         DateTime  @default(now())
+  expiresAt         DateTime
+  paymentRef        String?   @unique
+  paidAt            DateTime?
+  ticket            String?   @unique
+  emailSentAt       DateTime?
+  emailPreviewAt    DateTime?
+  mailFailedAt      DateTime?
+  mailNextTry       DateTime?
+  roomNumber        String
+  categoryName      String
+  reviewText        String?
+  reviewAt          DateTime?
+  rewardCode        String?
+  checkoutSessionId String?
+  epayInvoiceId     String?   @unique
+  epayInvoiceSuffix String?   @unique
+
+  @@index([userId, createdAt])
+  @@index([roomId, status])
+}
+
+model RoomPhoto {
+  roomId  Int    @id
+  room    Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  content Bytes
+  version String
+}

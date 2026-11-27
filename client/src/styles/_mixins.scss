@@ -1,0 +1,33 @@
+@mixin mobile {
+  @media (max-width: 700px) {
+    @content;
+  }
+}
+
+@mixin container {
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: 64px;
+
+  @media (max-width: 1000px) {
+    padding-inline: 36px;
+  }
+
+  @include mobile {
+    padding-inline: 20px;
+  }
+}
+
+@mixin row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 3px solid #e98a42;
+    outline-offset: 4px;
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "Booking" ADD COLUMN "emailPreviewAt" TIMESTAMP(3), ADD COLUMN "mailFailedAt" TIMESTAMP(3);

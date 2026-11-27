@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.npm-cache/
+.local/
+*.log
+
+/generated/
+/client/dist/
+/coverage/
+/client/README.md

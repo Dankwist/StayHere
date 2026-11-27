@@ -1,0 +1,48 @@
+{
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^10.6.0",
+    "pdfkit": "^0.20.2",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.10.1",
+    "prisma": "^6.19.3",
+    "supertest": "^7.3.2"
+  },
+  "name": "hotel-booking-api",
+  "version": "1.0.0",
+  "scripts": {
+    "predev": "node scripts/local-db.js --if-project",
+    "dev": "nodemon --watch src src/server.js",
+    "hotel": "node scripts/start-hotel.js",
+    "start": "node src/server.js",
+    "db:local": "node scripts/local-db.js",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.js",
+    "mail:check": "node scripts/check-mail.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "build": "prisma generate && npm --prefix client run build",
+    "start:deploy": "node scripts/start-deploy.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "npm test -- tests/services.test.js",
+    "test:api": "npm test -- tests/api.test.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  }
+}

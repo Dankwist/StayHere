@@ -1,0 +1,1 @@
+ALTER TABLE "Booking" ADD COLUMN "reviewText" TEXT, ADD COLUMN "reviewAt" TIMESTAMP(3);

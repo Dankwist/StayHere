@@ -1,0 +1,180 @@
+@use "./mixins" as m;
+
+.reservation__reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+
+  span {
+    color: #dd8742;
+  }
+}
+
+.account-reviews {
+  h2 {
+    margin-bottom: 18px;
+  }
+
+  &__booking {
+    display: grid;
+    gap: 8px;
+    max-width: 480px;
+    margin-bottom: 18px;
+  }
+
+  .review-form {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    max-width: 720px;
+
+    label {
+      width: 100%;
+    }
+  }
+}
+
+.reward-dialog {
+  position: fixed;
+  width: min(560px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  padding: 30px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 24px 80px #0b1b15a6;
+
+  &::backdrop {
+    background: #112019c9;
+  }
+
+  @include m.mobile {
+    padding: 22px 14px;
+  }
+
+  h2 {
+    margin: 10px 0;
+    font-size: clamp(34px, 8vw, 52px);
+  }
+
+  > .pill {
+    margin-top: 18px;
+  }
+
+  &__eyebrow {
+    padding-inline: 40px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  &__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    place-items: center;
+    font-size: 22px;
+  }
+
+  &__prizes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 12px auto 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  &__result {
+    display: grid;
+    gap: 5px;
+
+    strong {
+      font:
+        26px Georgia,
+        serif;
+    }
+  }
+}
+
+.reward-wheel {
+  position: relative;
+  width: min(294px, 100%);
+  margin: 20px auto 8px;
+
+  &::before {
+    position: absolute;
+    z-index: 1;
+    top: -4px;
+    left: calc(50% - 11px);
+    border-inline: 11px solid transparent;
+    border-top: 23px solid #ffa666;
+    content: "";
+    filter: drop-shadow(0 3px 3px #13231c77);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    transform-origin: center;
+  }
+
+  &__sector {
+    path {
+      fill: #354b3c;
+      stroke: #e9bd8c;
+      stroke-width: 1;
+    }
+    &:nth-child(2n) path {
+      fill: #e9bd8c;
+    }
+    &:nth-child(3) path {
+      fill: #55725c;
+    }
+    &:nth-child(6) path {
+      fill: #ffa666;
+    }
+
+    text {
+      fill: #fff5e8;
+      font-size: 30px;
+    }
+
+    &:nth-child(2n) text {
+      fill: #233629;
+    }
+  }
+
+  text {
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  &__rim {
+    fill: none;
+    stroke: #ecc69b;
+    stroke-width: 5;
+  }
+  &__hub {
+    fill: #17271e;
+    stroke: #f3c592;
+    stroke-width: 3;
+  }
+  &__mark {
+    fill: #ffd5ad;
+    font:
+      italic 28px Georgia,
+      serif;
+  }
+}
