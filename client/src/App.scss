@@ -254,10 +254,6 @@ small,
 .editorial > :last-child {
   flex: 2;
 }
-.small-heading {
-  font-size: 17px;
-  letter-spacing: 0;
-}
 .story__text,
 .quote blockquote {
   font-size: 43px;
@@ -309,7 +305,7 @@ html[data-theme="dark"] .illuminated {
 .gallery-pair img,
 .faq > img,
 .scene-frame img {
-  width: stretch;
+  width: 100%;
   min-width: 0;
   object-fit: cover;
 }
@@ -331,12 +327,14 @@ html[data-theme="dark"] .illuminated {
   font-size: 14px;
 }
 .room-card__line {
-  gap: 8px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  gap: 4px 8px;
   margin-top: 5px;
 }
 .gallery-pair {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 18px;
 }
 .gallery-pair img,
@@ -644,6 +642,8 @@ form button {
     letter-spacing: -5px;
   }
   .footer__bottom {
+    flex-wrap: wrap;
+    gap: 8px 16px;
     font-size: 13px;
   }
   .page {
@@ -660,6 +660,19 @@ form button {
     height: 340px;
   }
 }
+@media (max-width: 370px) {
+  .hero__name {
+    font-size: 62px;
+    line-height: 72px;
+    letter-spacing: -4px;
+  }
+
+  .hero__title {
+    font-size: 48px;
+    line-height: 48px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

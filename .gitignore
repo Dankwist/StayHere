@@ -9,4 +9,8 @@ node_modules/
 /generated/
 /client/dist/
 /coverage/
-/client/README.md
+/client/dist-ssr/
+/client/.vscode/
+/client/.idea/
+.DS_Store
+*.swp

@@ -125,6 +125,7 @@
   input,
   select {
     width: 100%;
+    min-width: 0;
   }
 }
 
@@ -235,7 +236,6 @@
   }
 
   > [role="alert"],
-  > .review-form,
   > .reservation__email {
     grid-column: 1 / -1;
   }
@@ -496,7 +496,8 @@
 }
 
 @media (max-width: 380px) {
-  .date-fields {
+  .date-fields,
+  .reservation__details {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -511,7 +512,7 @@
 
 .catalog-filters {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   align-items: end;
   gap: 14px;
   margin-bottom: 24px;
