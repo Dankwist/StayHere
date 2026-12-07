@@ -333,6 +333,8 @@ export default function Account({ token, onSession, rooms, refreshRooms }) {
           return;
         }
         const message = {
+          authorized:
+            "Halyk ePay authorized the payment. The reservation will be confirmed after the bank completes the charge.",
           failed:
             "The bank did not complete the payment. Check your card details before trying again.",
           expired: "This hold has expired. The reservation was not confirmed.",
@@ -343,7 +345,9 @@ export default function Account({ token, onSession, rooms, refreshRooms }) {
             id: returningId,
             message:
               message ||
-              "The bank is still processing the payment. Check again in a moment.",
+              (status === "not_found"
+                ? "Halyk ePay could not find this payment. If you received a receipt, check its order number before trying to pay again."
+                : "The bank is still processing the payment. Check again in a moment."),
           });
           return;
         }

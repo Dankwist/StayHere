@@ -170,6 +170,37 @@ export async function beginEpay(req, res) {
   res.set("Cache-Control", "no-store").json({ payment: { ...payment, auth } });
 }
 
+const captureRequests = new Map();
+
+async function captureSandboxPayment(transactionId) {
+  let request = captureRequests.get(transactionId);
+  if (!request) {
+    request = (async () => {
+      const auth = await fetchToken({ scope: "transfer" });
+      const response = await fetch(
+        `${sandbox.api}/operation/${encodeURIComponent(transactionId)}/charge`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${auth.access_token}` },
+          signal: AbortSignal.timeout(8000),
+        },
+      );
+      if (!response.ok) {
+        console.error("Halyk ePay sandbox capture HTTP status:", response.status);
+      }
+    })().finally(() => captureRequests.delete(transactionId));
+    captureRequests.set(transactionId, request);
+  }
+  try {
+    await request;
+  } catch (error) {
+    console.error(
+      "Halyk ePay sandbox capture request:",
+      error.cause?.code || error.name,
+    );
+  }
+}
+
 async function syncPayment(booking) {
   if (booking.status === "paid") return "paid";
   if (!booking.epayInvoiceId) return "unpaid";
@@ -184,7 +215,8 @@ async function syncPayment(booking) {
   );
   const bankCode = String(result.resultCode);
   if (bankCode === "101") return "failed";
-  if (["102", "107"].includes(bankCode)) return "waiting";
+  if (bankCode === "102") return "not_found";
+  if (bankCode === "107") return "waiting";
   if (bankCode !== "100")
     throw new HttpError(503, "The bank could not verify this payment.");
 
@@ -203,6 +235,16 @@ async function syncPayment(booking) {
     )
   )
     return "failed";
+  if (transaction.statusName === "AUTH") {
+    if (String(transaction.reasonCode) !== "0" || terminal !== sandbox.terminal) {
+      return "authorized";
+    }
+    if (typeof transaction.id !== "string" || !transaction.id) {
+      throw new HttpError(503, "The bank response has no transaction reference.");
+    }
+    await captureSandboxPayment(transaction.id);
+    return "waiting";
+  }
   if (transaction.statusName !== "CHARGE") return "waiting";
   if (typeof transaction.id !== "string" || !transaction.id) {
     throw new HttpError(503, "The bank response has no transaction reference.");
